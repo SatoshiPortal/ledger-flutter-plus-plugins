@@ -63,20 +63,20 @@ class WalletPolicy {
 
 /// Legacy addresses as per BIP-44
 class LegacyWalletPolicy extends WalletPolicy {
-  LegacyWalletPolicy(List<String> keys) : super("", "pkh(@0)", keys);
+  LegacyWalletPolicy(List<String> keys) : super("", "pkh(@0/**)", keys);
 }
 
 /// Native segwit addresses per BIP-84
 class NativeSegwitWalletPolicy extends WalletPolicy {
-  NativeSegwitWalletPolicy(List<String> keys) : super("", "wpkh(@0)", keys);
+  NativeSegwitWalletPolicy(List<String> keys) : super("", "wpkh(@0/**)", keys);
 }
 
 /// Nested segwit addresses as per BIP-49
 class NestedSegwitWalletPolicy extends WalletPolicy {
-  NestedSegwitWalletPolicy(List<String> keys) : super("", "sh(wpkh(@0))", keys);
+  NestedSegwitWalletPolicy(List<String> keys) : super("", "sh(wpkh(@0/**))", keys);
 }
 
 /// Single Key P2TR as per BIP-86
 class TaprootWalletPolicy extends WalletPolicy {
-  TaprootWalletPolicy(List<String> keys) : super("", "tr(@0)", keys);
+  TaprootWalletPolicy(List<String> keys) : super("", "tr(@0/**)", keys);
 }

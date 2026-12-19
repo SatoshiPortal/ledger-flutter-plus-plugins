@@ -5,6 +5,7 @@ import 'package:ledger_bitcoin/src/utils/int_extension.dart';
 import 'package:ledger_bitcoin/src/wallet_policy.dart';
 import 'package:ledger_flutter_plus/ledger_flutter_plus_dart.dart';
 
+/// Registers a wallet policy on the device, after validating it with the user.
 class BitcoinRegisterWalletOperation extends LedgerInputOperation<Uint8List> {
   final WalletPolicy walletPolicy;
 
