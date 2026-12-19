@@ -30,7 +30,7 @@ class BitcoinLedgerApp {
   BitcoinTransformer transformer;
   final LedgerConnection connection;
 
-  final String derivationPath;
+  String derivationPath;
   final WalletPolicy walletPolicy;
 
   BitcoinLedgerApp(
@@ -65,8 +65,7 @@ class BitcoinLedgerApp {
     final bipPath =
         BIPPath.fromString(accountsDerivationPath ?? derivationPath);
     final masterFingerprint = await getMasterFingerprint();
-    final accountXPub = await getXPubKey(
-        derivationPath: bipPath.toHardenedBIPPath().toString());
+    final accountXPub = await getXPubKey(derivationPath: bipPath.toHardenedBIPPath().toString());
 
     final addr = await _getWalletAddress(
       path: bipPath,
@@ -78,23 +77,19 @@ class BitcoinLedgerApp {
     return [addr.toAsciiString()];
   }
 
-  Future<LedgerAppVersion> getVersion(LedgerDevice device) =>
-      connection.sendOperation<LedgerAppVersion>(BitcoinVersionOperation(),
-          transformer: transformer);
+  Future<LedgerAppVersion> getVersion(LedgerDevice device) => connection
+      .sendOperation<LedgerAppVersion>(BitcoinVersionOperation(), transformer: transformer);
 
   /// Returns an extended public key at the given derivation path, serialized as per BIP-32
-  Future<String> getXPubKey(
-          {required String derivationPath, bool displayPublicKey = false}) =>
+  Future<String> getXPubKey({required String derivationPath, bool displayPublicKey = false}) =>
       connection.sendOperation<String>(
           BitcoinExtendedPublicKeyOperation(
-              displayPublicKey: displayPublicKey,
-              derivationPath: derivationPath),
+              displayPublicKey: displayPublicKey, derivationPath: derivationPath),
           transformer: transformer);
 
   /// Returns the fingerprint of the master public key
-  Future<Uint8List> getMasterFingerprint() =>
-      connection.sendOperation<Uint8List>(BitcoinMasterFingerprintOperation(),
-          transformer: transformer);
+  Future<Uint8List> getMasterFingerprint() => connection
+      .sendOperation<Uint8List>(BitcoinMasterFingerprintOperation(), transformer: transformer);
 
   /// Registers a protocol-v1 wallet policy and returns the HMAC that must be
   /// supplied with future address and signing requests for that policy.
@@ -199,8 +194,7 @@ class BitcoinLedgerApp {
   }
 
   // Base 64 Encoded v, r, s
-  Future<Uint8List> signMessage(
-      {required Uint8List message, String? signDerivationPath}) async {
+  Future<Uint8List> signMessage({required Uint8List message, String? signDerivationPath}) async {
     final clientInterpreter = ClientCommandInterpreter(() => {});
 
     // prepare ClientCommandInterpreter
@@ -290,8 +284,7 @@ class BitcoinLedgerApp {
   }) async {
     final bipPath = BIPPath.fromString(derivationPath);
     final masterFingerprint = await getMasterFingerprint();
-    final accountXPub = await getXPubKey(
-        derivationPath: bipPath.toHardenedBIPPath().toString());
+    final accountXPub = await getXPubKey(derivationPath: bipPath.toHardenedBIPPath().toString());
 
     final policyKeys = [createKey(masterFingerprint, bipPath.hardenedPath, accountXPub)];
     final policy = _createWalletPolicyInstance(policyKeys);
